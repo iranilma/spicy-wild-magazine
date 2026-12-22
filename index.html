@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spicy &amp; Wild</title>
+<title>Spicy &amp; Wild — The Magazine</title><meta name="description" content="Spicy &amp; Wild is a private adults-only magazine edited by Vera Noir: stories and guides on power, pleasure and desire. Adults 18+ only."><meta name="rating" content="adult"><meta property="og:type" content="website"><meta property="og:site_name" content="Spicy &amp; Wild">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;600;700&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#0b0708;color:#efe6da;font-family:Montserrat,sans-serif}
@@ -62,7 +62,7 @@ function faqLd(body){const items=[];const re=/<p><strong>([^<]*\?)<\/strong><br>
 function header(){return `<div class="top"><span>The private vault magazine</span><span>Adults only · 18+</span><span>Consent · Clarity · Discretion</span></div>
 <header class="mast"><small>Edited by Vera Noir, Madame Wild</small><h1><a href="/">SPICY <span>&amp;</span> WILD</a></h1><p>Desire, power and stories — without shame, with rules.</p></header>
 <nav><a href="/">Home</a>${catNames.slice(0,6).map(c=>`<a href="/cat/${slugify(c)}">${esc(c)}</a>`).join('')}<a href="/archive">All Posts</a><a class="boutique" href="https://spicy-and-wild-boutique.vercel.app/" target="_blank" rel="noopener">The Boutique ↗</a></nav>`}
-function footer(){return `<footer>SPICY &amp; WILD — The Magazine · Edited by Vera Noir, Madame Wild · Adults 18+ only · All stories feature consenting adults · <a href="/about/rules" style="color:#e8c87a">The Rules of the House</a> · <a href="https://spicy-and-wild-boutique.vercel.app/" style="color:#e8c87a" target="_blank" rel="noopener">Visit the Boutique ↗</a></footer>`}
+function footer(){return `<footer>SPICY &amp; WILD — The Magazine · Edited by Vera Noir, Madame Wild · Adults 18+ only · All stories feature consenting adults · <a href="https://spicy-and-wild-boutique.vercel.app/" style="color:#e8c87a" target="_blank" rel="noopener">Visit the Boutique ↗</a></footer>`}
 function card(i){const p=D.posts[i];return `<article class="card"><a href="/post/${p.slug}"><img src="${p.img||img(i+1)}"><p class="kicker">${esc(p.cats[0])}</p><h3>${esc(p.title)}</h3></a><p class="meta">${esc(p.date)} · ${Math.max(2,Math.round(p.words/200))} min read</p></article>`}
 function home(){
  const featured=[6,14,26,2];
@@ -89,7 +89,7 @@ function post(slug){
  const related=D.posts.map((q,j)=>j).filter(j=>j!==i&&D.posts[j].cats.some(c=>p.cats.includes(c))).slice(0,3);
  const latest=[0,1,2,3].filter(j=>j!==i);
  const sidebar=`<aside class="sidebar">
- <div class="sidebox"><img src="${D.imgs[0]}"><h4 style="margin-top:16px">MEET MADAME WILD</h4><p>Vera Noir, editor-in-chief and keeper of the keys. Her rules are consent, clarity and discretion.</p><a class="back" href="/">From the editor's desk →</a><p style="margin-top:14px"><a class="back" href="/about/rules">The Rules of the House →</a></p></div>
+ <div class="sidebox"><img src="${D.imgs[0]}"><h4 style="margin-top:16px">MEET MADAME WILD</h4><p>Vera Noir, editor-in-chief and keeper of the keys. Her rules are consent, clarity and discretion.</p><a class="back" href="/">From the editor's desk →</a></div>
  <div class="sidebox"><h4>THE CATEGORIES</h4>${catNames.map(c=>`<a class="sidelink" href="/cat/${slugify(c)}">${esc(c)}<span>${D.cats[c].length}</span></a>`).join('')}</div>
  <div class="sidebox"><h4>LATEST IN THE VAULT</h4>${latest.map(j=>{const q=D.posts[j];return `<a class="sidepost" href="/post/${q.slug}"><img src="${q.img||img(j+1)}"><span><b>${esc(q.title)}</b><small>${esc(q.cats[0])}</small></span></a>`}).join('')}</div>
  <div class="sidebox"><h4>THE BOUTIQUE</h4><p>Guides, decks and workbooks from the house of Madame Wild.</p><a class="btn" href="https://spicy-and-wild-boutique.vercel.app/" target="_blank" rel="noopener">Enter the boutique</a></div>
@@ -102,20 +102,6 @@ function post(slug){
  <section class="section"><h2>MORE FROM THE VAULT</h2><div class="grid">${related.map(card).join('')}</div></section>`+footer();
 }
 
-function rules(){
- setMeta('The Rules of the House · Spicy & Wild','Editorial, consent and safety standards of Spicy & Wild magazine. Adults 18+ only.','/about/rules',{'@context':'https://schema.org','@type':'WebPage',name:'The Rules of the House',isFamilyFriendly:false});
- return header()+`<div class="postlayout"><article class="article"><p class="kicker">About</p><h1>The Rules of the House</h1><p class="meta">Editorial, consent and safety standards · Adults 18+ only</p>
- <p>Welcome to the Vault. I am Vera Noir, Madame Wild, editor-in-chief of Spicy &amp; Wild. This page is the house policy. It applies to every story, guide and recommendation published here.</p>
- <h3>Adults only</h3><p>Spicy &amp; Wild is for adults aged 18 or older. Every character in our stories is an adult aged 18 or older. If you are under 18, leave this site.</p>
- <h3>Consent, clarity, discretion</h3><p>Consent is negotiated, never assumed. Clarity comes before anything begins: what is wanted, what is off limits, and how to stop. Discretion protects everyone involved. A safe word or stop signal ends a scene at once, without argument and without penalty.</p>
- <h3>What we do not publish</h3><p>We do not publish content involving minors, incest, non-consent, coercion, trafficking, or real people without their consent. Fantasy stays fantasy, and it stays between consenting adults.</p>
- <h3>Safety in practice</h3><p>Guides on power, money and kink include limits, budgets, red flags and aftercare because desire without care is just risk. Financial domination is a negotiated dynamic between adults, never a licence for scams, debt or financial abuse. Set a budget you can afford, keep it, and walk away from anyone who pressures you past it.</p>
- <h3>Editorial standards</h3><p>Stories are fiction unless clearly labelled otherwise. Guides are educational and are not medical, legal or financial advice. Affiliate links are disclosed where they appear, and recommendations are chosen by the house.</p>
- <h3>Corrections</h3><p>If something here breaks these rules, we remove it. That is the standard, and it does not bend.</p>
- <p class="sig">- Vera Noir, Madame Wild</p></article>
- <aside class="sidebar"><div class="sidebox"><h4>THE HOUSE RULES</h4><p>Consent. Clarity. Discretion. Adults 18+ only.</p><a class="back" href="/archive">Read the magazine →</a></div>
- <div class="sidebox"><h4>SUNDAY NIGHT LETTER</h4><p>One letter a week from Vera, free on Substack.</p><a class="btn" href="https://spicyandwild.substack.com/" target="_blank" rel="noopener">Subscribe free</a></div></aside></div>`+footer();
-}
 
 function setMeta(title,desc,path,ld){document.title=title;var set=function(sel,attr,val){var el=document.head.querySelector(sel);if(!el){el=document.createElement(sel.indexOf('link')===0?'link':'meta');var a=sel.match(/\[(\w+)="([^"]+)"/);if(a)el.setAttribute(a[1],a[2]);document.head.appendChild(el);}el.setAttribute(attr,val);};
 set('meta[name="description"]','content',desc);set('link[rel="canonical"]','href','https://spicy-wild-magazine.vercel.app'+path);
@@ -128,7 +114,6 @@ function route(){
  const app=document.getElementById('app');
  if(h.startsWith('/post/')) app.innerHTML=post(h.slice(6));
  else if(h.startsWith('/cat/')) app.innerHTML=category(catBySlug[h.slice(5)]||decodeURIComponent(h.slice(5)));
- else if(h==='/about/rules') app.innerHTML=rules();
  else if(h==='/archive'){setMeta('All Posts · Spicy & Wild','Every story and guide from Spicy & Wild. Adults 18+ only.','/archive',{'@context':'https://schema.org','@type':'CollectionPage',name:'All Posts',isFamilyFriendly:false});app.innerHTML=archive();}
  else if(h==='/'){setMeta('Spicy & Wild — The Magazine','Private adults-only magazine edited by Vera Noir. Adults 18+ only.','/',{'@context':'https://schema.org','@type':'WebSite',name:'Spicy & Wild',isFamilyFriendly:false});app.innerHTML=home();}
  else app.innerHTML=notFound();
