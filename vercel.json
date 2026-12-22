@@ -21,6 +21,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/about/rules",
+      "destination": "/index.html"
+    },
+    {
       "source": "/cat/bdsm-kink",
       "destination": "/index.html"
     },
