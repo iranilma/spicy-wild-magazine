@@ -1,8 +1,172 @@
 {
- "rewrites": [
-  {
-   "source": "/(.*)",
-   "destination": "/index.html"
-  }
- ]
+  "redirects": [
+    {
+      "source": "/post/sex-with-my-gay-cousin",
+      "destination": "/cat/lgbtq",
+      "statusCode": 301
+    },
+    {
+      "source": "/post/cuckolding-the-ultimate-guide-to-embracing-your-spouses-secret-fantasies-2",
+      "destination": "/post/cuckolding-the-ultimate-guide-to-embracing-your-spouses-secret-fantasies",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/archive",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cat/bdsm-kink",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cat/stories",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cat/guides",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cat/power-money",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cat/taboo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cat/lgbtq",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/bdsm-with-my-boyfriend",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/bdsm-with-my-girlfriend",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/cuckolding",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/cuckolding-the-forbidden-fantasy-you-cant-resist",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/cuckolding-the-ultimate-guide-to-embracing-your-spouses-secret-fantasies",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/darker-side-of-findom",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/financial-domination-101-beginners",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/findom-online-vs-in-person",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/first-anal-experience",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/fucking-my-friend",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/gay-best-friend",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/gay-blowjob-story",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/gay-sauna",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/gay-slut-hot-night",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/goddess-findom-rules-boundaries",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/i-was-submissive-to-my-lover",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/my-first-gay-experience",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/one-night-bdsm-sex",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/pay-to-play",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/psychology-behind-cuckolding",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/submission-and-pleasure",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/swapping-wives-sex",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/the-dunes-encounter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/thrill-of-the-chase",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/two-men-enjoying-oral-sex",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/ultimate-financial-submission",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/why-subs-crave-financial-submission",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/a-pleasure-morning-at-the-nudist-beach",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/power-play-the-erotic-world-of-findom",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/seductive-findom-the-art-of-financial-domination",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/post/show-me-the-money-exploring-the-kinky-world-of-findom",
+      "destination": "/index.html"
+    }
+  ]
 }
