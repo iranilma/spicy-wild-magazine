@@ -172,7 +172,7 @@ for (const c of site.catNames) {
     file: `cat/${slug}.html`,
     meta: {
       title: c + ' · Spicy & Wild',
-      desc: c + ' stories and guides from Spicy & Wild magazine. Adults 18+ only.',
+      desc: 'Explore ' + c + ' on Spicy & Wild: stories, guides and fantasies for adults 18+ only.',
       path: '/cat/' + slug,
       image: DEFAULT_IMAGE,
       ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: c, isFamilyFriendly: false },
@@ -187,7 +187,7 @@ for (const p of D.posts) {
     path: '/post/' + p.slug,
     file: `post/${p.slug}.html`,
     meta: {
-      title: p.title + ' · Spicy & Wild',
+      title: (p.seoTitle || p.title) + ' · Spicy & Wild',
       desc: p.desc || (p.title + ' - Spicy & Wild magazine, edited by Vera Noir. Adults 18+ only.'),
       path: '/post/' + p.slug,
       image: p.img || DEFAULT_IMAGE,
