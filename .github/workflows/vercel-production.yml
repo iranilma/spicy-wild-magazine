@@ -1,0 +1,56 @@
+name: Deploy spicy-wild-magazine to Vercel (goddessmuscles)
+
+# Deploys the magazine from GitHub Actions with a token from the goddessmuscles
+# Vercel account, because the one GitHub account (iranilma) is linked to the
+# mimilavelle75 Vercel account. Vercel only allows a GitHub account to be a
+# login connection on ONE Vercel account at a time.
+#
+# Required repository secrets (Settings > Secrets and variables > Actions):
+#   VERCEL_TOKEN      - classic token created in the goddessmuscles Vercel account
+#   VERCEL_ORG_ID     - Team ID of the goddessmuscles account (team_...)
+#   VERCEL_PROJECT_ID - Project ID of spicy-wild-magazine (prj_...)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-production-magazine
+  cancel-in-progress: true
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Deploy to production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "VERCEL_TOKEN secret is not set yet; skipping deploy."
+            echo "Add it in Settings > Secrets and variables > Actions, then re-run this workflow."
+            exit 0
+          fi
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          vercel build --prod --token="$VERCEL_TOKEN"
+          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
