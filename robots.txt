@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /_prerender/
+Disallow: /src/
+Disallow: /scripts/
 
 Sitemap: https://www.spicyandwild.com/sitemap.xml

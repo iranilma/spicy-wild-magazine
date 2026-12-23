@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "spicy-wild-magazine.vercel.app"
+        }
+      ],
+      "destination": "https://www.spicyandwild.com/",
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -13,6 +24,16 @@
     },
     {
       "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/src/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/scripts/:path*",
       "destination": "/",
       "statusCode": 301
     },
@@ -48,10 +69,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/",
-      "destination": "/_prerender/home.html"
-    },
     {
       "source": "/archive",
       "destination": "/_prerender/archive.html"

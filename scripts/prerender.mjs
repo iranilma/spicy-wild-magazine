@@ -1,12 +1,13 @@
 // Static prerender for SEO.
-// Reads the SPA source in index.html (the single source of truth), renders each
-// route to a static HTML file in _prerender/ with route-specific <title>,
-// meta description, canonical, Open Graph/Twitter tags and JSON-LD in the raw
-// HTML (visible before any JavaScript runs), and updates vercel.json rewrites.
+// Reads the editable source template in src/site.html (the single source of
+// truth), renders each route with route-specific <title>, meta description,
+// canonical, Open Graph/Twitter tags and JSON-LD in the raw HTML (visible
+// before any JavaScript runs), and updates vercel.json rewrites.
 //
 // Run: node scripts/prerender.mjs
-// index.html stays the editable source; run this script after any content edit.
-// The GitHub Actions deploy workflow runs it automatically before every deploy.
+// Outputs: index.html (home) + _prerender/{archive,cat/*,post/*}.html
+// Edit src/site.html, NOT index.html (index.html is generated). The GitHub
+// Actions deploy workflow runs this script automatically before every deploy.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,10 +21,11 @@ const HOME_TITLE = 'Spicy & Wild — The Magazine';
 const HOME_DESC = 'Spicy & Wild is a private adults-only magazine edited by Vera Noir: stories and guides on power, pleasure and desire. Adults 18+ only.';
 const APP_PLACEHOLDER = '<div class="wrap" id="app"></div>';
 
-const source = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const TEMPLATE = path.join(ROOT, 'src', 'site.html');
+const source = fs.readFileSync(TEMPLATE, 'utf8');
 
 if (!source.includes(APP_PLACEHOLDER)) {
-  throw new Error(`Placeholder not found in index.html: ${APP_PLACEHOLDER}`);
+  throw new Error(`Placeholder not found in src/site.html: ${APP_PLACEHOLDER}`);
 }
 const placeholderCount = source.split(APP_PLACEHOLDER).length - 1;
 if (placeholderCount !== 1) {
@@ -33,7 +35,7 @@ if (placeholderCount !== 1) {
 // --- Evaluate the template functions from the main client script (up to DOM wiring) ---
 const scripts = [...source.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const mainScript = scripts.find(s => s.includes('const D='));
-if (!mainScript) throw new Error('Main site script not found in index.html');
+if (!mainScript) throw new Error('Main site script not found in src/site.html');
 
 const cutAt = mainScript.indexOf("document.addEventListener('click'");
 if (cutAt < 0) throw new Error('Could not find the DOM wiring marker in the main script');
@@ -43,9 +45,9 @@ setMeta = function(){};
 globalThis.__site = {D, catNames, catBySlug, slugify, isoDate, stripTags, faqLd, home, category, archive, post};
 `;
 const context = vm.createContext({ console });
-vm.runInContext(mainScript.slice(0, cutAt) + '\n' + exportCode, context, { filename: 'index.html:<main-script>' });
+vm.runInContext(mainScript.slice(0, cutAt) + '\n' + exportCode, context, { filename: 'src/site.html:<main-script>' });
 const site = context.__site;
-if (!site || !site.D) throw new Error('Failed to load site data/functions from index.html');
+if (!site || !site.D) throw new Error('Failed to load site data/functions from src/site.html');
 const D = site.D;
 
 // --- Helpers ---
@@ -208,7 +210,10 @@ for (const r of routes) {
     throw new Error(`Prerender failed for ${r.path}`);
   }
   const html = buildPage(r.meta, rendered);
-  const outPath = path.join(outDir, r.file);
+  // Home is written to the site root as index.html (Vercel serves / from it
+  // before rewrites); every other route goes to _prerender/ and is mapped by
+  // an explicit rewrite in vercel.json.
+  const outPath = r.path === '/' ? path.join(ROOT, 'index.html') : path.join(outDir, r.file);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, html, 'utf8');
 }
@@ -216,7 +221,7 @@ for (const r of routes) {
 // --- Update vercel.json rewrites from the route table ---
 const vercelPath = path.join(ROOT, 'vercel.json');
 const vercelConfig = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
-vercelConfig.rewrites = routes.map(r => ({
+vercelConfig.rewrites = routes.filter(r => r.path !== '/').map(r => ({
   source: r.path,
   destination: '/_prerender/' + r.file,
 }));
@@ -228,4 +233,4 @@ const counts = {
   categories: routes.filter(r => r.path.startsWith('/cat/')).length,
   posts: routes.filter(r => r.path.startsWith('/post/')).length,
 };
-console.log(`Prerendered ${routes.length} pages (home ${counts.home}, archive ${counts.archive}, categories ${counts.categories}, posts ${counts.posts}) into _prerender/ and updated vercel.json rewrites.`);
+console.log(`Prerendered ${routes.length} pages (home -> index.html; archive ${counts.archive}, categories ${counts.categories}, posts ${counts.posts} -> _prerender/) and updated vercel.json rewrites.`);
