@@ -108,7 +108,7 @@ function archive(){
  return header()+`<section class="section"><p class="kicker">The archive</p><h2>ALL POSTS</h2><p class="count">Every story and guide from the house, in its right categories.</p><div class="grid">${D.posts.map((p,i)=>card(i)).join('')}</div></section>`+footer();
 }
 function post(slug){
- const i=D.posts.findIndex(p=>p.slug===slug); if(i<0) return notFound(); const _p=D.posts[i]; const _faq=faqLd(_p.body); const _ld=[{'@context':'https://schema.org','@type':'Article',headline:_p.title,description:_p.desc||_p.title,articleSection:_p.cats[0],author:{'@type':'Person',name:'Goddess Muscles'},editor:{'@type':'Person',name:'Vera Noir'},datePublished:isoDate(_p.date),image:'https://www.spicyandwild.com'+_p.img,isFamilyFriendly:false}]; if(_faq)_ld.push(_faq); setMeta(_p.title+' · Spicy & Wild',_p.desc||(_p.title+' - Spicy & Wild magazine, edited by Vera Noir. Adults 18+ only.'),'/post/'+_p.slug,_ld.length>1?_ld:_ld[0]);
+ const i=D.posts.findIndex(p=>p.slug===slug); if(i<0) return notFound(); const _p=D.posts[i]; const _faq=faqLd(_p.body); const _ld=[{'@context':'https://schema.org','@type':'Article',headline:_p.title,description:_p.desc||_p.title,articleSection:_p.cats[0],author:{'@type':'Person',name:'Goddess Muscles'},editor:{'@type':'Person',name:'Vera Noir'},datePublished:isoDate(_p.date),image:'https://www.spicyandwild.com'+_p.img,isFamilyFriendly:false}]; if(_faq)_ld.push(_faq); setMeta(_p.title+' · Spicy & Wild',_p.desc||(_p.title+' - Spicy & Wild magazine, edited by Vera Noir. Adults 18+ only.'),'/post/'+_p.slug,_ld.length>1?_ld:_ld[0],_p.img);
  const p=D.posts[i];
  let related=D.posts.map((q,j)=>j).filter(j=>j!==i&&D.posts[j].cats.some(c=>p.cats.includes(c))).slice(0,3); if(!related.length) related=D.posts.map((q,j)=>j).filter(j=>j!==i).slice(-3).reverse();
  const latest=[0,1,2,3].filter(j=>j!==i);
@@ -127,9 +127,9 @@ function post(slug){
 }
 
 
-function setMeta(title,desc,path,ld){document.title=title;var set=function(sel,attr,val){var el=document.head.querySelector(sel);if(!el){el=document.createElement(sel.indexOf('link')===0?'link':'meta');var a=sel.match(/\[(\w+)="([^"]+)"/);if(a)el.setAttribute(a[1],a[2]);document.head.appendChild(el);}el.setAttribute(attr,val);};
+function setMeta(title,desc,path,ld,image){document.title=title;var set=function(sel,attr,val){var el=document.head.querySelector(sel);if(!el){el=document.createElement(sel.indexOf('link')===0?'link':'meta');var a=sel.match(/\[(\w+)="([^"]+)"/);if(a)el.setAttribute(a[1],a[2]);document.head.appendChild(el);}el.setAttribute(attr,val);};
 set('meta[name="description"]','content',desc);set('link[rel="canonical"]','href','https://www.spicyandwild.com'+path);
-set('meta[name="rating"]','content','adult');set('meta[property="og:type"]','content','website');set('meta[property="og:site_name"]','content','Spicy & Wild');set('meta[property="og:title"]','content',title);set('meta[property="og:description"]','content',desc);set('meta[property="og:url"]','content','https://www.spicyandwild.com'+path);
+set('meta[name="rating"]','content','adult');set('meta[property="og:type"]','content',path.indexOf('/post/')===0?'article':'website');set('meta[property="og:site_name"]','content','Spicy & Wild');set('meta[property="og:title"]','content',title);set('meta[property="og:description"]','content',desc);set('meta[property="og:url"]','content','https://www.spicyandwild.com'+path);var _img='https://www.spicyandwild.com'+(image||'/img/cover-1.jpg');set('meta[property="og:image"]','content',_img);set('meta[name="twitter:card"]','content','summary_large_image');set('meta[name="twitter:title"]','content',title);set('meta[name="twitter:description"]','content',desc);set('meta[name="twitter:image"]','content',_img);
 var old=document.getElementById('ldjson');if(old)old.remove();if(ld){var sc=document.createElement('script');sc.type='application/ld+json';sc.id='ldjson';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);}}
 function notFound(){setMeta('Page not found · Spicy & Wild','This page does not exist in the vault. Adults 18+ only.',location.pathname,null);return header()+'<section class="section"><p class="kicker">404</p><h2>NOT IN THE VAULT</h2><p class="count">This page does not exist. <a href="/" style="color:#e8c87a">Return home</a></p></section>'+footer();}
 function route(){
@@ -139,7 +139,7 @@ function route(){
  if(h.startsWith('/post/')) app.innerHTML=post(h.slice(6));
  else if(h.startsWith('/cat/')) app.innerHTML=category(catBySlug[h.slice(5)]||decodeURIComponent(h.slice(5)));
  else if(h==='/archive'){setMeta('All Posts · Spicy & Wild','Every story and guide from Spicy & Wild. Adults 18+ only.','/archive',{'@context':'https://schema.org','@type':'CollectionPage',name:'All Posts',isFamilyFriendly:false});app.innerHTML=archive();}
- else if(h==='/'){setMeta('Spicy & Wild — The Magazine','Private adults-only magazine edited by Vera Noir. Adults 18+ only.','/',{'@context':'https://schema.org','@type':'WebSite',name:'Spicy & Wild',isFamilyFriendly:false});app.innerHTML=home();}
+ else if(h==='/'){setMeta('Spicy & Wild — The Magazine','Spicy & Wild is a private adults-only magazine edited by Vera Noir: stories and guides on power, pleasure and desire. Adults 18+ only.','/',{'@context':'https://schema.org','@type':'WebSite',name:'Spicy & Wild',isFamilyFriendly:false});app.innerHTML=home();}
  else app.innerHTML=notFound();
  window.scrollTo(0,0);
 }

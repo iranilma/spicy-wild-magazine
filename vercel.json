@@ -1,6 +1,42 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "spicy-wild-magazine.vercel.app"
+        }
+      ],
+      "destination": "https://www.spicyandwild.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/_prerender/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/post/:slug/",
+      "destination": "/post/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/cat/:slug/",
+      "destination": "/cat/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/archive/",
+      "destination": "/archive",
+      "statusCode": 301
+    },
+    {
       "source": "/post/sex-with-my-gay-cousin",
       "destination": "/cat/lgbtq",
       "statusCode": 301
@@ -14,167 +50,167 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/index.html"
+      "destination": "/_prerender/home.html"
     },
     {
       "source": "/archive",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/cat/bdsm-kink",
-      "destination": "/index.html"
+      "destination": "/_prerender/archive.html"
     },
     {
       "source": "/cat/stories",
-      "destination": "/index.html"
+      "destination": "/_prerender/cat/stories.html"
     },
     {
       "source": "/cat/guides",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/cat/power-money",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/cat/taboo",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/cat/lgbtq",
-      "destination": "/index.html"
+      "destination": "/_prerender/cat/guides.html"
     },
     {
       "source": "/cat/couples",
-      "destination": "/index.html"
+      "destination": "/_prerender/cat/couples.html"
+    },
+    {
+      "source": "/cat/power-money",
+      "destination": "/_prerender/cat/power-money.html"
+    },
+    {
+      "source": "/cat/bdsm-kink",
+      "destination": "/_prerender/cat/bdsm-kink.html"
+    },
+    {
+      "source": "/cat/taboo",
+      "destination": "/_prerender/cat/taboo.html"
+    },
+    {
+      "source": "/cat/lgbtq",
+      "destination": "/_prerender/cat/lgbtq.html"
     },
     {
       "source": "/post/bdsm-with-my-boyfriend",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/bdsm-with-my-boyfriend.html"
     },
     {
       "source": "/post/bdsm-with-my-girlfriend",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/bdsm-with-my-girlfriend.html"
     },
     {
       "source": "/post/cuckolding",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/cuckolding.html"
     },
     {
       "source": "/post/cuckolding-the-forbidden-fantasy-you-cant-resist",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/cuckolding-the-forbidden-fantasy-you-cant-resist.html"
     },
     {
       "source": "/post/cuckolding-the-ultimate-guide-to-embracing-your-spouses-secret-fantasies",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/cuckolding-the-ultimate-guide-to-embracing-your-spouses-secret-fantasies.html"
     },
     {
       "source": "/post/darker-side-of-findom",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/darker-side-of-findom.html"
     },
     {
       "source": "/post/financial-domination-101-beginners",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/financial-domination-101-beginners.html"
     },
     {
       "source": "/post/findom-online-vs-in-person",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/findom-online-vs-in-person.html"
     },
     {
       "source": "/post/first-anal-experience",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/first-anal-experience.html"
     },
     {
       "source": "/post/fucking-my-friend",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/fucking-my-friend.html"
     },
     {
       "source": "/post/gay-best-friend",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/gay-best-friend.html"
     },
     {
       "source": "/post/gay-blowjob-story",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/gay-blowjob-story.html"
     },
     {
       "source": "/post/gay-sauna",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/gay-sauna.html"
     },
     {
       "source": "/post/gay-slut-hot-night",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/gay-slut-hot-night.html"
     },
     {
       "source": "/post/goddess-findom-rules-boundaries",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/goddess-findom-rules-boundaries.html"
     },
     {
       "source": "/post/i-was-submissive-to-my-lover",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/i-was-submissive-to-my-lover.html"
     },
     {
       "source": "/post/my-first-gay-experience",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/my-first-gay-experience.html"
     },
     {
       "source": "/post/one-night-bdsm-sex",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/one-night-bdsm-sex.html"
     },
     {
       "source": "/post/pay-to-play",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/pay-to-play.html"
     },
     {
       "source": "/post/psychology-behind-cuckolding",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/psychology-behind-cuckolding.html"
     },
     {
       "source": "/post/submission-and-pleasure",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/submission-and-pleasure.html"
     },
     {
       "source": "/post/swapping-wives-sex",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/swapping-wives-sex.html"
     },
     {
       "source": "/post/the-dunes-encounter",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/the-dunes-encounter.html"
     },
     {
       "source": "/post/thrill-of-the-chase",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/thrill-of-the-chase.html"
     },
     {
       "source": "/post/two-men-enjoying-oral-sex",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/two-men-enjoying-oral-sex.html"
     },
     {
       "source": "/post/ultimate-financial-submission",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/ultimate-financial-submission.html"
     },
     {
       "source": "/post/why-subs-crave-financial-submission",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/why-subs-crave-financial-submission.html"
     },
     {
       "source": "/post/a-pleasure-morning-at-the-nudist-beach",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/a-pleasure-morning-at-the-nudist-beach.html"
     },
     {
       "source": "/post/power-play-the-erotic-world-of-findom",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/power-play-the-erotic-world-of-findom.html"
     },
     {
       "source": "/post/seductive-findom-the-art-of-financial-domination",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/seductive-findom-the-art-of-financial-domination.html"
     },
     {
       "source": "/post/show-me-the-money-exploring-the-kinky-world-of-findom",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/show-me-the-money-exploring-the-kinky-world-of-findom.html"
     },
     {
       "source": "/post/30-day-bedroom-challenge-review",
-      "destination": "/index.html"
+      "destination": "/_prerender/post/30-day-bedroom-challenge-review.html"
     }
   ],
   "headers": [

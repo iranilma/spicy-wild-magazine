@@ -39,6 +39,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Generate static pages (SEO prerender)
+        run: node scripts/prerender.mjs
+
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
