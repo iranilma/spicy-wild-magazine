@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://spicy-wild-magazine.vercel.app/sitemap.xml
+Sitemap: https://www.spicyandwild.com/sitemap.xml
