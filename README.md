@@ -30,6 +30,6 @@ Every push to `main` triggers `.github/workflows/vercel-production.yml`, which r
 ## Content notes
 
 - The 30-Day Bedroom Challenge review is an honest editorial walkthrough (not a tested 30-day log) and must not include `Review`/`AggregateRating` schema or claims of first-hand testing.
-- The Lush 4 review is intentionally not published.
+- The Lovense Lush 4 review (`/post/lovense-lush-4-review`) is a research-based affiliate review with an explicit no-hands-on-test disclosure and editorial illustrations; keep that disclosure and do not add `Review`/`AggregateRating` schema unless real testing is done.
 - Legacy URLs and `spicy-wild-magazine.vercel.app` redirect to `https://www.spicyandwild.com`.
 - `_prerender/`, `src/` and `scripts/` are blocked in `robots.txt` and redirected to `/` in `vercel.json`.
